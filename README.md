@@ -19,5 +19,5 @@ Unduh atau clone repo ini, lalu buka `index.html` di browser. Tidak perlu instal
 
 ## Catatan
 - Perbedaan dari wireframe: ada chip "Semua", form login, dan footer keranjang.
-- Sumber foto: [isi sumber foto yang dipakai di Figma]
+- Sumber foto: diunduh dari internet lewat browser, sumber asli tidak tercatat, hanya untuk contoh tugas kuliah
 - Penggunaan AI: kode dan README awal dibuat dengan bantuan Claude.
