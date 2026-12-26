@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Halaman beranda KantinKu, pemesanan makanan kantin ITTS.">
+  <title>KantinKu - Beranda</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Komponen 1: header dan menu -->
+  <header class="header">
+    <h1>KantinKu</h1>
+    <button id="menu-btn" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Menu utama" hidden>
+      <a href="#daftar-menu">Daftar menu</a>
+      <a href="#login">Masuk</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="lokasi">Kantin Utama ITTS</p>
+
+    <!-- Komponen 2: pencarian dan kategori -->
+    <section aria-label="Cari dan saring menu">
+      <label for="cari" class="sr-only">Cari menu</label>
+      <input id="cari" type="search" placeholder="Cari menu makan siang...">
+      <div class="chips">
+        <button type="button" class="chip" data-kategori="semua" aria-pressed="true">Semua</button>
+        <button type="button" class="chip" data-kategori="makanan" aria-pressed="false">Makanan</button>
+        <button type="button" class="chip" data-kategori="minuman" aria-pressed="false">Minuman</button>
+        <button type="button" class="chip" data-kategori="snack" aria-pressed="false">Snack</button>
+        <button type="button" class="chip" data-kategori="hemat" aria-pressed="false">Paket Hemat</button>
+      </div>
+    </section>
+
+    <!-- Komponen 3: banner -->
+    <section class="banner"><h2>Rekomendasi Hari Ini</h2></section>
+
+    <!-- Komponen 4: kartu produk -->
+    <section id="daftar-menu" class="produk" aria-label="Daftar menu">
+      <article class="kartu utama" data-kategori="makanan" data-harga="15000">
+        <img src="assets/nasi.jpg" alt="Nasi ayam bakar dengan sambal">
+        <div>
+          <span class="label">Terlaris</span>
+          <h3>Nasi Ayam Bakar / Goreng</h3>
+          <p>Rp15.000</p>
+          <button type="button" class="btn pesan">+ Pesan</button>
+        </div>
+      </article>
+      <article class="kartu" data-kategori="minuman" data-harga="6000">
+        <img src="assets/teh.jpg" alt="Dua gelas lemon tea">
+        <h3>Lemon Tea</h3>
+        <p>Rp6.000</p>
+        <button type="button" class="btn pesan">+ Pesan</button>
+      </article>
+      <article class="kartu" data-kategori="makanan" data-harga="14000">
+        <img src="assets/mie.jpg" alt="Mie goreng dengan telur">
+        <h3>Mie Goreng</h3>
+        <p>Rp14.000</p>
+        <button type="button" class="btn pesan">+ Pesan</button>
+      </article>
+    </section>
+    <p id="kosong" role="status" hidden>Menu tidak ditemukan. Coba kata atau kategori lain.</p>
+
+    <!-- Komponen 5: form login dengan validasi -->
+    <section id="login" class="login">
+      <h2>Masuk</h2>
+      <form id="form-login" novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="sandi">Kata sandi (minimal 8 karakter)</label>
+        <input id="sandi" name="sandi" type="password" autocomplete="current-password" minlength="8" required>
+        <p id="pesan-login" role="alert"></p>
+        <button type="submit" class="btn">Masuk</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Komponen 6: footer dan penghitung keranjang -->
+  <footer class="footer">
+    <p aria-live="polite">Keranjang: <strong id="jumlah">0</strong> item, total <strong id="total">Rp0</strong></p>
+    <button type="button" id="kosongkan" class="btn btn-ghost">Kosongkan</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
